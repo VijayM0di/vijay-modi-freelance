@@ -249,7 +249,7 @@ export function World() {
           <button
             type="button"
             onClick={() => play(true)}
-            className="pointer-events-auto absolute left-1/2 top-[7.5rem] w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--bg)] md:top-5"
+            className="pointer-events-auto mx-auto mt-2 block w-max max-w-[calc(100%-1.5rem)] rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--bg)] md:absolute md:left-1/2 md:top-5 md:m-0 md:-translate-x-1/2"
           >
             ▶ Turn on animations
           </button>
