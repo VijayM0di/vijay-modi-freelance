@@ -1,8 +1,17 @@
-import { site } from "@/data/content";
+import { projects, site } from "@/data/content";
+import { MissionControl } from "@/components/MissionControl";
+import { Rotator } from "@/components/fx";
+
+const tools = [...new Set(projects.flatMap((p) => p.tags))];
+const subjects = ["invoices", "purchase orders", "goods receipts", "vendor paperwork", "camera feeds", "customer calls"];
 
 export function Hero() {
+  const words = site.headline.split(" ");
+  // The part after the comma is the promise, so it gets the colour
+  const promise = words.findIndex((word) => word.endsWith(",")) + 1;
+
   return (
-    <section id="top" className="relative overflow-hidden px-5 pb-16 pt-6 md:px-10 md:pb-24 md:pt-10">
+    <section id="top" className="relative overflow-hidden px-5 pb-16 pt-4 md:px-10 md:pb-20">
       <div className="pointer-events-none absolute inset-0 grid-fade" aria-hidden />
 
       <div className="relative mx-auto max-w-6xl">
@@ -10,46 +19,50 @@ export function Hero() {
           {site.role}
         </p>
 
-        <h1 className="anim-rise-2 font-display mt-4 max-w-4xl text-5xl font-extrabold leading-[0.95] tracking-tight text-[var(--ink)] sm:text-6xl md:text-8xl">
-          {site.name}
+        <h1 className="font-display mt-4 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+          {words.map((word, i) => (
+            <span key={i}>
+              <span className={`word ${i >= promise ? "shine" : ""}`} style={{ animationDelay: `${i * 0.09}s` }}>
+                {word}
+              </span>{" "}
+            </span>
+          ))}
         </h1>
 
-        <p className="anim-rise-3 mt-6 max-w-xl text-lg text-[var(--muted)] md:text-xl">
-          {site.tagline} Enterprise Command Centers, document AI, agents, and vision — Dockerized and
-          deployment-safe.
+        <p className="anim-rise-3 mt-4 text-xl md:text-2xl">
+          AI for your <Rotator phrases={subjects} />
         </p>
 
-        <div className="anim-rise-3 mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#contact"
-            className="cta rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-white"
-          >
-            Start a project
+        <p className="anim-rise-3 mt-5 max-w-2xl text-lg text-[var(--muted)]">{site.tagline}</p>
+
+        <div className="anim-rise-3 mt-7 flex flex-wrap items-center gap-3">
+          <a href="#contact" className="cta rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--bg)]">
+            Talk about your workflow
           </a>
           <a
-            href="#work"
-            className="cta rounded-full border border-[var(--ink)]/20 bg-white/40 px-6 py-3 text-sm font-semibold text-[var(--ink)] backdrop-blur"
+            href="#match"
+            className="cta rounded-full border border-[var(--line)] bg-[var(--panel)] px-6 py-3 text-sm font-semibold hover:border-[var(--accent)]"
           >
-            See portfolio
+            Try the invoice check
           </a>
+          <p className="text-sm text-[var(--muted)]">{site.location}</p>
         </div>
 
-        <svg
-          className="mt-14 hidden h-16 w-full max-w-3xl text-[var(--accent)] md:block"
-          viewBox="0 0 600 40"
-          fill="none"
-          aria-hidden
-        >
-          <path
-            className="hero-line"
-            d="M2 28 C 80 8, 140 36, 220 18 S 360 6, 420 22 520 34, 598 12"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <MissionControl />
 
-        <p className="mt-6 text-sm text-[var(--muted)]">{site.location}</p>
+        <div className="marquee mt-12" aria-label="Tools I work with">
+          <ul className="marquee-track">
+            {[...tools, ...tools].map((tool, i) => (
+              <li
+                key={i}
+                aria-hidden={i >= tools.length}
+                className={`chip whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--panel)] px-4 py-1.5 text-sm text-[var(--muted)] ${i >= tools.length ? "marquee-copy" : ""}`}
+              >
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

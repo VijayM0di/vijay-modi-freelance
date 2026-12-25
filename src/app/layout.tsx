@@ -15,9 +15,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Vijay Modi — AI Systems Freelancer & Portfolio",
+  title: "Vijay Modi | AI that does the paperwork, and knows when to ask",
   description:
-    "Hire Vijay Modi to build production AI systems: Command Centers, Document AI, RAG/agents, computer vision. Portfolio of Supervity, Quantum Bot, and shipped products.",
+    "I build AI that reads invoices, purchase orders and receipts, matches them and asks your team only about the doubtful ones. Also camera analytics and voice agents.",
   metadataBase: new URL("https://freelance-site-cyan.vercel.app"),
 };
 
